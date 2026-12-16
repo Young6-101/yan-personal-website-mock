@@ -11,8 +11,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#e8e8e5; --ink:#101010; --orange:#ff5a00; --peach:#ffb08a;
-  --line:#101010; --mono:'Space Mono',monospace; --sans:'Archivo',Helvetica,Arial,sans-serif;
+  --bg:#e7eae3; --ink:#10140f; --accent:#83d95b; --accent-soft:#c9efb8; --accent-deep:#3f7d2c;
+  --line:#10140f; --mono:'Space Mono',monospace; --sans:'Archivo',Helvetica,Arial,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:auto}
@@ -20,7 +20,7 @@ html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}
 body{background:var(--bg);color:var(--ink);font-family:var(--sans);overflow-x:hidden;
   padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));-webkit-font-smoothing:antialiased}
-::selection{background:var(--orange);color:#fff}
+::selection{background:var(--accent);color:var(--ink)}
 a{color:inherit;text-decoration:none}
 button{font-family:inherit;cursor:pointer;background:none;border:none;color:inherit;min-height:2rem}
 img,svg{display:block;max-width:100%}
@@ -40,7 +40,7 @@ img,svg{display:block;max-width:100%}
 .plus.bl{bottom:14px;left:14px}.plus.bc{bottom:14px;left:calc(50% - 9px)}.plus.br{bottom:14px;right:14px}
 
 /* custom cursor dot */
-.cursor{position:fixed;top:0;left:0;width:14px;height:14px;border-radius:50%;background:var(--orange);
+.cursor{position:fixed;top:0;left:0;width:14px;height:14px;border-radius:50%;background:var(--accent);
   z-index:95;pointer-events:none;transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;
   font-family:var(--mono);font-size:9px;letter-spacing:.08em;color:#000;transition:width .35s cubic-bezier(.22,1,.36,1),height .35s cubic-bezier(.22,1,.36,1),background .3s}
 .cursor span{opacity:0;transition:opacity .2s;white-space:nowrap}
@@ -70,8 +70,8 @@ img,svg{display:block;max-width:100%}
 .line-mask{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
 .line-mask>span{display:block;will-change:transform}
 .hero-square{width:clamp(150px,19vw,300px);aspect-ratio:1;position:relative;justify-self:center;will-change:transform}
-.hero-square .shell{position:absolute;inset:0;background:rgba(255,176,138,.28);transform:rotate(8deg)}
-.hero-square .core{position:absolute;inset:17%;background:var(--peach)}
+.hero-square .shell{position:absolute;inset:0;background:rgba(201,239,184,.55);transform:rotate(8deg)}
+.hero-square .core{position:absolute;inset:17%;background:var(--accent-soft)}
 .hero-square .core::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.35),transparent 55%)}
 .hero-square figcaption{position:absolute;left:50%;bottom:-34px;transform:translateX(-50%);font-family:var(--mono);
   font-size:10px;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;opacity:.6}
@@ -89,8 +89,8 @@ img,svg{display:block;max-width:100%}
   .hero-foot{left:22px;right:22px}
 }
 
-/* ---------- ORANGE COLLAGE ---------- */
-.collage{background:var(--orange);position:relative;padding:16vh 44px;overflow:hidden}
+/* ---------- ACCENT COLLAGE ---------- */
+.collage{background:var(--accent);position:relative;padding:16vh 44px;overflow:hidden}
 .collage-grid{display:grid;grid-template-columns:1fr 2fr 1fr;gap:16px;align-items:center;width:min(1240px,88vw);margin:0 auto}
 .frame{position:relative;overflow:hidden;background:#111}
 .frame .art{width:100%;height:100%}
@@ -115,12 +115,12 @@ img,svg{display:block;max-width:100%}
 .intro .word.r{text-align:right}
 .intro-row{display:grid;grid-template-columns:1fr minmax(280px,430px);gap:40px;align-items:end;margin:5vh 0}
 .intro-row p{font-size:clamp(16px,1.5vw,21px);line-height:1.45;font-weight:500;letter-spacing:-.01em}
-.intro-row p b{background:var(--orange);padding:0 5px;font-weight:700}
+.intro-row p b{background:var(--accent);padding:0 5px;font-weight:700}
 .caps{padding:4vh 44px 10vh}
 .cap{display:grid;grid-template-columns:24.5% 1fr minmax(260px,29%);gap:24px;align-items:start;
   border-top:1px solid var(--line);padding:20px 0 26px;position:relative;overflow:hidden;isolation:isolate}
 .cap:last-child{border-bottom:1px solid var(--line)}
-.cap::before{content:"";position:absolute;inset:0;background:var(--orange);transform:scaleY(0);transform-origin:bottom;
+.cap::before{content:"";position:absolute;inset:0;background:var(--accent);transform:scaleY(0);transform-origin:bottom;
   transition:transform .5s cubic-bezier(.65,0,.35,1);z-index:-1}
 .cap:hover::before{transform:scaleY(1)}
 .cap .no{font-family:var(--mono);font-size:13px;padding-top:12px}
@@ -137,7 +137,7 @@ img,svg{display:block;max-width:100%}
 /* ---------- WORK ---------- */
 .work-intro{padding:8vh 0 0;text-align:center}
 .work-intro .stem{width:1px;height:24vh;background:var(--ink);margin:0 auto;position:relative}
-.work-intro .stem::after{content:"";position:absolute;left:50%;top:44%;width:7px;height:7px;background:var(--orange);transform:translate(-50%,-50%)}
+.work-intro .stem::after{content:"";position:absolute;left:50%;top:44%;width:7px;height:7px;background:var(--accent);transform:translate(-50%,-50%)}
 .work-head{position:sticky;top:0;z-index:20;background:var(--bg);text-align:center;padding:4.5vh 0 3vh}
 .work-head h2{font-size:clamp(72px,11vw,180px);font-weight:900;letter-spacing:-.045em;line-height:.9;font-stretch:118%}
 .work-head .sub{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;opacity:.65;margin-top:10px}
@@ -183,10 +183,10 @@ img,svg{display:block;max-width:100%}
 .blk.b6{top:80%;right:0;transform:translateX(38%)}
 
 /* ---------- FOOTER ---------- */
-.footer{background:var(--orange);position:relative;overflow:hidden}
+.footer{background:var(--accent);position:relative;overflow:hidden}
 .pixels{display:grid;grid-template-columns:repeat(20,1fr);background:var(--bg);overflow:hidden}
 .pixels i{aspect-ratio:1;display:block}
-.pixels i.on{background:var(--orange)}
+.pixels i.on{background:var(--accent)}
 .footer-inner{padding:7vh 20px 4vh}
 .footer-box{border:1px solid var(--ink);display:grid;grid-template-columns:1fr 1fr 1.02fr;position:relative}
 .footer-box::before,.footer-box::after,
@@ -207,7 +207,7 @@ img,svg{display:block;max-width:100%}
 .lang p{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:12px}
 .lang .row{display:flex;gap:8px;flex-wrap:wrap}
 .lang button{border:1px solid var(--ink);font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:8px 13px;transition:background .3s,color .3s}
-.lang button.on{background:var(--ink);color:var(--orange)}
+.lang button.on{background:var(--ink);color:var(--accent)}
 .email-form{margin-top:52px}
 .email-form label{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;display:block;margin-bottom:6px}
 .email-row{display:flex;align-items:stretch;border-bottom:1px solid var(--ink)}
@@ -232,20 +232,20 @@ img,svg{display:block;max-width:100%}
 .overlay .o-media{aspect-ratio:4/3;overflow:hidden;position:relative}
 .overlay .o-media .art{width:100%;height:100%}
 .overlay h3{font-size:clamp(42px,5.5vw,84px);font-weight:850;letter-spacing:-.03em;line-height:.98;text-transform:uppercase}
-.overlay .o-meta{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--peach);margin:22px 0;line-height:1.9}
+.overlay .o-meta{font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-soft);margin:22px 0;line-height:1.9}
 .overlay p{font-size:17px;line-height:1.6;max-width:46ch;color:#d8d8d4}
 .overlay .o-close{position:absolute;top:24px;right:44px;font-family:var(--mono);font-size:12px;letter-spacing:.12em;
   text-transform:uppercase;border:1px solid var(--bg);padding:11px 18px;transition:background .3s,color .3s;z-index:2}
 .overlay .o-close:hover{background:var(--bg);color:var(--ink)}
 .overlay .o-nav{display:flex;gap:12px;margin-top:44px}
 .overlay .o-nav button{border:1px solid #555;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:11px 16px}
-.overlay .o-nav button:hover{border-color:var(--orange);color:var(--orange)}
+.overlay .o-nav button:hover{border-color:var(--accent);color:var(--accent)}
 @media(max-width:860px){.overlay .o-inner{grid-template-columns:1fr;padding:92px 22px 50px}.overlay .o-close{right:22px}}
 
 /* ===== PIXEL SYSTEM ===== */
 ::-webkit-scrollbar{width:10px}::-webkit-scrollbar-track{background:var(--bg)}
-::-webkit-scrollbar-thumb{background:var(--orange);border:2px solid var(--bg)}
-:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+::-webkit-scrollbar-thumb{background:var(--accent);border:2px solid var(--bg)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 /* coarse pixel edge strips (section transitions) */
 .pixel-edge{position:absolute;left:0;right:0;display:grid;grid-template-columns:repeat(20,1fr);pointer-events:none;z-index:3}
 .pixel-edge i{display:block;aspect-ratio:1}
@@ -257,10 +257,10 @@ img,svg{display:block;max-width:100%}
 .hero .right .glitch-slice{text-align:right}
 /* frame pixel dissolve overlay */
 .frame .px-grid{position:absolute;inset:0;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(10,1fr);z-index:4;pointer-events:none}
-.frame .px-grid i{background:var(--orange);display:block;transform-origin:center}
+.frame .px-grid i{background:var(--accent);display:block;transform-origin:center}
 /* capability pixel fill */
 .cap-pixels{position:absolute;inset:0;display:grid;grid-template-columns:repeat(24,1fr);grid-template-rows:repeat(3,1fr);z-index:-1;pointer-events:none}
-.cap-pixels i{background:var(--orange);opacity:0;transition:opacity .01s}
+.cap-pixels i{background:var(--accent);opacity:0;transition:opacity .01s}
 .cap:hover .cap-pixels i{opacity:1}
 .cap::before{display:none}
 /* work media / number slices */
@@ -322,7 +322,7 @@ img,svg{display:block;max-width:100%}
     </h1>
   </section>
 
-  <!-- ORANGE COLLAGE -->
+  <!-- ACCENT COLLAGE -->
   <section class="collage" id="about">
     <div class="pixel-edge top" data-edge="in" aria-hidden="true"></div>
     <div class="pixel-edge bottom" data-edge="out" aria-hidden="true"></div>
@@ -351,10 +351,10 @@ img,svg{display:block;max-width:100%}
           <rect x="30" y="220" width="160" height="160"/><rect x="410" y="220" width="160" height="160"/></g>
           <circle cx="300" cy="300" r="92" fill="#3a3a37"/>
           <path d="M118 740 Q130 500 300 486 Q470 500 482 740Z" fill="#232320"/>
-          <path d="M252 470 L300 560 L348 470 L330 448 H270Z" fill="#e8e8e5"/>
+          <path d="M252 470 L300 560 L348 470 L330 448 H270Z" fill="#e7eae3"/>
           <rect x="196" y="196" width="208" height="34" rx="17" fill="#151513"/>
-          <circle cx="300" cy="205" r="13" fill="#e8e8e5"/>
-          <text x="300" y="700" text-anchor="middle" font-family="Space Mono,monospace" font-size="21" letter-spacing="6" fill="#e8e8e5">YAN LIU</text>
+          <circle cx="300" cy="205" r="13" fill="#e7eae3"/>
+          <text x="300" y="700" text-anchor="middle" font-family="Space Mono,monospace" font-size="21" letter-spacing="6" fill="#e7eae3">YAN LIU</text>
         </svg>
         <figcaption>Portrait — placeholder</figcaption>
       </figure>
@@ -363,14 +363,14 @@ img,svg{display:block;max-width:100%}
         <svg class="art" viewBox="0 0 400 460" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Placeholder record collage artwork">
           <rect width="400" height="460" fill="#dededb"/>
           <g>
-            <rect x="0" y="0" width="133" height="153" fill="#2a2a28"/><circle cx="66" cy="76" r="52" fill="#e8e8e5"/><circle cx="66" cy="76" r="17" fill="#2a2a28"/>
-            <rect x="133" y="0" width="134" height="153" fill="#8e8e8a"/><circle cx="200" cy="76" r="52" fill="#1c1c1a"/><circle cx="200" cy="76" r="17" fill="#e8e8e5"/>
+            <rect x="0" y="0" width="133" height="153" fill="#2a2a28"/><circle cx="66" cy="76" r="52" fill="#e7eae3"/><circle cx="66" cy="76" r="17" fill="#2a2a28"/>
+            <rect x="133" y="0" width="134" height="153" fill="#8e8e8a"/><circle cx="200" cy="76" r="52" fill="#1c1c1a"/><circle cx="200" cy="76" r="17" fill="#e7eae3"/>
             <rect x="267" y="0" width="133" height="153" fill="#c6c6c2"/><text x="333" y="86" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="26" fill="#1c1c1a">SIDE A</text>
             <rect x="0" y="153" width="133" height="154" fill="#c6c6c2"/><path d="M66 190 L112 262 L20 262Z" fill="#1c1c1a"/>
-            <rect x="133" y="153" width="134" height="154" fill="#1c1c1a"/><g stroke="#e8e8e5" stroke-width="3" fill="none"><circle cx="200" cy="230" r="46"/><circle cx="200" cy="230" r="32"/><circle cx="200" cy="230" r="18"/></g>
-            <rect x="267" y="153" width="133" height="154" fill="#555552"/><circle cx="333" cy="230" r="52" fill="#e8e8e5"/><circle cx="333" cy="230" r="17" fill="#555552"/>
+            <rect x="133" y="153" width="134" height="154" fill="#1c1c1a"/><g stroke="#e7eae3" stroke-width="3" fill="none"><circle cx="200" cy="230" r="46"/><circle cx="200" cy="230" r="32"/><circle cx="200" cy="230" r="18"/></g>
+            <rect x="267" y="153" width="133" height="154" fill="#555552"/><circle cx="333" cy="230" r="52" fill="#e7eae3"/><circle cx="333" cy="230" r="17" fill="#555552"/>
             <rect x="0" y="307" width="133" height="153" fill="#8e8e8a"/><text x="66" y="396" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="24" fill="#1c1c1a">FILM</text>
-            <rect x="133" y="307" width="134" height="153" fill="#2a2a28"/><circle cx="200" cy="383" r="52" fill="#e8e8e5"/><circle cx="200" cy="383" r="17" fill="#2a2a28"/>
+            <rect x="133" y="307" width="134" height="153" fill="#2a2a28"/><circle cx="200" cy="383" r="52" fill="#e7eae3"/><circle cx="200" cy="383" r="17" fill="#2a2a28"/>
             <rect x="267" y="307" width="133" height="153" fill="#dededb"/><text x="333" y="378" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="23" fill="#1c1c1a">SONGS</text><text x="333" y="406" text-anchor="middle" font-family="Space Mono,monospace" font-size="13" fill="#1c1c1a">&amp; SCENES</text>
           </g>
         </svg>
@@ -497,10 +497,10 @@ var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 /* ---------- project data (placeholder) ---------- */
 function poster(kind){
   var arts = {
-    agent:'<rect width="800" height="600" fill="#e8e2d8"/><circle cx="400" cy="270" r="150" fill="#ff5a00"/><circle cx="400" cy="270" r="150" fill="none" stroke="#101010" stroke-width="2"/><circle cx="400" cy="270" r="58" fill="#101010"/><circle cx="400" cy="270" r="14" fill="#e8e2d8"/><text x="400" y="520" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" font-size="72" letter-spacing="-2" fill="#101010">AGENT / 01</text><text x="46" y="64" font-family="Space Mono,monospace" font-size="19" fill="#101010">R.</text><text x="700" y="64" text-anchor="end" font-family="Space Mono,monospace" font-size="15" fill="#101010">MENU ●</text>',
-    ground:'<rect width="800" height="600" fill="#22301f"/><g fill="none" stroke="#d9b96a" stroke-width="2"><path d="M0 430 Q200 350 400 415 T800 395"/><path d="M0 475 Q220 400 420 460 T800 445"/><path d="M0 520 Q240 455 440 505 T800 495"/></g><circle cx="400" cy="255" r="118" fill="none" stroke="#e8e8e5" stroke-width="2"/><circle cx="400" cy="255" r="84" fill="#101010"/><path d="M400 190 V320 M335 255 H465" stroke="#d9b96a" stroke-width="3"/><text x="400" y="105" text-anchor="middle" font-family="Georgia,serif" font-size="54" letter-spacing="16" fill="#d9b96a">LATEST</text><text x="400" y="565" text-anchor="middle" font-family="Georgia,serif" font-size="54" letter-spacing="16" fill="#d9b96a">GROUND</text>',
-    studio:'<rect width="800" height="600" fill="#d8d3c8"/><rect x="120" y="90" width="560" height="380" fill="#101010"/><rect x="140" y="110" width="520" height="340" fill="#f2ede3"/><text x="400" y="265" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="86" fill="#e63b12">Late</text><text x="400" y="355" text-anchor="middle" font-family="Georgia,serif" font-size="86" letter-spacing="4" fill="#e63b12">PROJECT</text><rect x="470" y="140" width="120" height="150" fill="#ff5a00"/><rect x="520" y="220" width="120" height="150" fill="#3a3a37"/><rect x="330" y="500" width="140" height="14" fill="#8e8e8a"/><text x="400" y="565" text-anchor="middle" font-family="Space Mono,monospace" font-size="16" letter-spacing="4" fill="#101010">EDITORIAL SYSTEM</text>',
-    ops:'<rect width="800" height="600" fill="#101010"/><g fill="#e8e8e5"><rect x="70" y="80" width="200" height="130"/><rect x="300" y="80" width="200" height="130" fill="#ff5a00"/><rect x="530" y="80" width="200" height="130"/><rect x="70" y="240" width="200" height="130" fill="#555552"/><rect x="300" y="240" width="200" height="130"/><rect x="530" y="240" width="200" height="130" fill="#8e8e8a"/></g><g fill="#101010" font-family="Space Mono,monospace" font-size="17"><text x="92" y="155">POSTS</text><text x="322" y="155">USERS</text><text x="552" y="155">EVENTS</text><text x="322" y="315">LIVE</text></g><text x="400" y="510" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" font-size="76" letter-spacing="-2" fill="#e8e8e5">OPS BOARD</text>'
+    agent:'<rect width="800" height="600" fill="#e6eadf"/><circle cx="400" cy="270" r="150" fill="#83d95b"/><circle cx="400" cy="270" r="150" fill="none" stroke="#101010" stroke-width="2"/><circle cx="400" cy="270" r="58" fill="#101010"/><circle cx="400" cy="270" r="14" fill="#e6eadf"/><text x="400" y="520" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" font-size="72" letter-spacing="-2" fill="#101010">AGENT / 01</text><text x="46" y="64" font-family="Space Mono,monospace" font-size="19" fill="#101010">R.</text><text x="700" y="64" text-anchor="end" font-family="Space Mono,monospace" font-size="15" fill="#101010">MENU ●</text>',
+    ground:'<rect width="800" height="600" fill="#22301f"/><g fill="none" stroke="#b9df8e" stroke-width="2"><path d="M0 430 Q200 350 400 415 T800 395"/><path d="M0 475 Q220 400 420 460 T800 445"/><path d="M0 520 Q240 455 440 505 T800 495"/></g><circle cx="400" cy="255" r="118" fill="none" stroke="#e7eae3" stroke-width="2"/><circle cx="400" cy="255" r="84" fill="#101010"/><path d="M400 190 V320 M335 255 H465" stroke="#b9df8e" stroke-width="3"/><text x="400" y="105" text-anchor="middle" font-family="Georgia,serif" font-size="54" letter-spacing="16" fill="#b9df8e">LATEST</text><text x="400" y="565" text-anchor="middle" font-family="Georgia,serif" font-size="54" letter-spacing="16" fill="#b9df8e">GROUND</text>',
+    studio:'<rect width="800" height="600" fill="#d9ddd2"/><rect x="120" y="90" width="560" height="380" fill="#101010"/><rect x="140" y="110" width="520" height="340" fill="#eef1e8"/><text x="400" y="265" text-anchor="middle" font-family="Georgia,serif" font-style="italic" font-size="86" fill="#3f7d2c">Late</text><text x="400" y="355" text-anchor="middle" font-family="Georgia,serif" font-size="86" letter-spacing="4" fill="#3f7d2c">PROJECT</text><rect x="470" y="140" width="120" height="150" fill="#83d95b"/><rect x="520" y="220" width="120" height="150" fill="#3a3a37"/><rect x="330" y="500" width="140" height="14" fill="#8e8e8a"/><text x="400" y="565" text-anchor="middle" font-family="Space Mono,monospace" font-size="16" letter-spacing="4" fill="#101010">EDITORIAL SYSTEM</text>',
+    ops:'<rect width="800" height="600" fill="#101010"/><g fill="#e7eae3"><rect x="70" y="80" width="200" height="130"/><rect x="300" y="80" width="200" height="130" fill="#83d95b"/><rect x="530" y="80" width="200" height="130"/><rect x="70" y="240" width="200" height="130" fill="#555552"/><rect x="300" y="240" width="200" height="130"/><rect x="530" y="240" width="200" height="130" fill="#8e8e8a"/></g><g fill="#101010" font-family="Space Mono,monospace" font-size="17"><text x="92" y="155">POSTS</text><text x="322" y="155">USERS</text><text x="552" y="155">EVENTS</text><text x="322" y="315">LIVE</text></g><text x="400" y="510" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" font-size="76" letter-spacing="-2" fill="#e7eae3">OPS BOARD</text>'
   };
   return '<svg class="art" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Placeholder project artwork">'+arts[kind]+'</svg>';
 }
@@ -556,7 +556,7 @@ document.querySelectorAll("[data-edge]").forEach(function(edge){
   edge.style.background=edge.dataset.edge==="in"?"var(--bg)":"var(--bg)";
   rows.forEach(function(row){row.split("").forEach(function(c){
     var i=document.createElement("i");
-    i.style.background=c==="O"?"var(--orange)":"transparent";
+    i.style.background=c==="O"?"var(--accent)":"transparent";
     edge.appendChild(i);});});
 });
 
